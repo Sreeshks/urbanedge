@@ -7,6 +7,9 @@ const Hero = () => {
     // '/tumbnails/image8.jpeg',
     '/interiors/image2.png',
     '/interiors/image1.png',
+   // '/interiors/image3.png',
+    '/interiors/image4.png',
+
     // '/tumbnails/image3.jpeg',
     // '/tumbnails/image4.jpeg',
     // '/tumbnails/image5.jpeg',
