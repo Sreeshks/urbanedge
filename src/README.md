@@ -1,4 +1,4 @@
-# Asian Traders - React Project Structure
+# Urban edge interior - React Project Structure
 
 This project has been restructured into a well-organized, modular architecture for better maintainability and scalability.
 

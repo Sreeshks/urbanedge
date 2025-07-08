@@ -4,15 +4,15 @@ const About = () => {
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 text-gray-800 dark:text-gray-100">
       <section className="mb-12">
-        <h1 className="text-4xl font-extrabold mb-4 text-red-500">About Asian Traders</h1>
-        <p className="text-lg mb-2">Asian Traders is a premium e-commerce platform dedicated to bringing the finest selection of authentic Asian goods to customers worldwide. From traditional crafts to modern innovations, we curate products that celebrate the rich heritage and vibrant future of Asia.</p>
+        <h1 className="text-4xl font-extrabold mb-4 text-red-500">About Urban edge interior</h1>
+        <p className="text-lg mb-2">Urban edge interior is a premium e-commerce platform dedicated to bringing the finest selection of authentic Asian goods to customers worldwide. From traditional crafts to modern innovations, we curate products that celebrate the rich heritage and vibrant future of Asia.</p>
         <p className="text-lg">Our mission is to connect cultures, empower artisans, and deliver quality with every order.</p>
       </section>
 
       <section className="mb-12">
         <h2 className="text-2xl font-bold mb-2 text-orange-500">Our Story</h2>
         <div className="space-y-2">
-          <p>Founded in 2020, Asian Traders began as a small family business passionate about sharing the beauty and craftsmanship of Asian products with the world. Over the years, we have grown into a trusted marketplace, partnering with artisans, manufacturers, and brands across Asia.</p>
+          <p>Founded in 2020, Urban edge interior began as a small family business passionate about sharing the beauty and craftsmanship of Asian products with the world. Over the years, we have grown into a trusted marketplace, partnering with artisans, manufacturers, and brands across Asia.</p>
           <ul className="list-disc list-inside ml-4 mt-2 text-base text-gray-700 dark:text-gray-300">
             <li>2020: Launched with a curated collection of home goods and crafts.</li>
             <li>2021: Expanded to include food, fashion, and wellness products.</li>

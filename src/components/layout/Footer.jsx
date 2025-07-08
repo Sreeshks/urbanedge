@@ -9,7 +9,7 @@ const Footer = () => {
                 <span className="text-white font-bold text-sm">AT</span>
               </div>
               <div>
-                <div className="text-xl font-bold">Asian Traders</div>
+                <div className="text-xl font-bold">Urban edge interior</div>
                 <div className="text-xs text-gray-400">Premium Asian Products</div>
               </div>
             </div>
@@ -49,7 +49,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-          <p>&copy; 2024 Asian Traders. All rights reserved.</p>
+          <p>&copy; 2024 Urban edge interior. All rights reserved.</p>
         </div>
       </div>
     </footer>

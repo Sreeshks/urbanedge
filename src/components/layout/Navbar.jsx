@@ -49,10 +49,14 @@ const Navbar = () => {
         <div className="container mx-auto px-4 py-2 flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2" onClick={closeMobileMenu}>
-            <div className="w-9 h-9 bg-gradient-to-br from-red-500 to-orange-500 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-lg">AT</span>
+            <div className="w-9 h-9 rounded-lg overflow-hidden flex items-center justify-center">
+              <img 
+                src="/logo/logo.jpeg" 
+                alt="Urban Edge Interior Logo" 
+                className="w-full h-full object-cover"
+              />
             </div>
-            <span className="hidden sm:block text-xl font-bold text-gray-800 dark:text-white">Asian Traders</span>
+            <span className="hidden sm:block text-xl font-bold text-gray-800 dark:text-white">Urban edge interior</span>
           </Link>
 
           {/* Desktop Search Bar (centered between logo and nav) */}
