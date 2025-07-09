@@ -3,12 +3,30 @@ import { formatPrice, formatRating, formatReviews } from '../../utils/formatters
 const ProductModal = ({ product, isOpen, onClose }) => {
   if (!isOpen || !product) return null
 
+  // Defensive destructuring with fallbacks
+  const {
+    name = 'No Name',
+    image = 'https://via.placeholder.com/400x400?text=No+Image',
+    rating = 0,
+    reviews = 0,
+    price = 0,
+    originalPrice = 0,
+    offerprice = null,
+    badge = '',
+    description = '',
+  } = product
+
+  // Determine which price to show
+  const displayPrice = offerprice && offerprice < price ? offerprice : price
+  const showOriginal = offerprice && offerprice < price
+  const discount = showOriginal ? Math.round(((price - offerprice) / price) * 100) : null
+
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white dark:bg-gray-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           <div className="flex justify-between items-start mb-4">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{product.name}</h2>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{name}</h2>
             <button
               onClick={onClose}
               className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
@@ -19,8 +37,8 @@ const ProductModal = ({ product, isOpen, onClose }) => {
             </button>
           </div>
           <img
-            src={product.image}
-            alt={product.name}
+            src={image}
+            alt={name}
             className="w-full h-64 object-cover rounded-lg mb-4"
           />
           <div className="flex items-center mb-4">
@@ -28,7 +46,7 @@ const ProductModal = ({ product, isOpen, onClose }) => {
               {[...Array(5)].map((_, i) => (
                 <svg
                   key={i}
-                  className={`w-5 h-5 ${i < Math.floor(product.rating) ? 'text-yellow-400' : 'text-gray-300'}`}
+                  className={`w-5 h-5 ${i < Math.floor(rating) ? 'text-yellow-400' : 'text-gray-300'}`}
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >
@@ -37,37 +55,27 @@ const ProductModal = ({ product, isOpen, onClose }) => {
               ))}
             </div>
             <span className="text-gray-600 dark:text-gray-400 ml-2">
-              {formatRating(product.rating)} ({formatReviews(product.reviews)} reviews)
+              {formatRating(rating)} ({formatReviews(reviews)} reviews)
             </span>
           </div>
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <span className="text-3xl font-bold text-gray-900 dark:text-white">
-                {formatPrice(product.price)}
+          <div className="flex items-center gap-4 mb-6">
+            <span className="text-3xl font-bold text-gray-900 dark:text-white">
+              {formatPrice(displayPrice)}
+            </span>
+            {showOriginal && (
+              <span className="text-lg text-gray-500 dark:text-gray-400 line-through">
+                {formatPrice(price)}
               </span>
-              {product.originalPrice > product.price && (
-                <span className="text-lg text-gray-500 dark:text-gray-400 line-through ml-2">
-                  {formatPrice(product.originalPrice)}
-                </span>
-              )}
-            </div>
-            {product.badge && (
-              <span className="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                {product.badge}
+            )}
+            {discount && (
+              <span className="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                {discount}% OFF
               </span>
             )}
           </div>
           <p className="text-gray-600 dark:text-gray-300 mb-6">
-            {product.description}
+            {description}
           </p>
-          <div className="flex gap-4">
-            <button className="flex-1 bg-gradient-to-r from-red-500 to-orange-500 text-white py-3 rounded-lg hover:from-red-600 hover:to-orange-600 transition font-semibold">
-              Add to Cart
-            </button>
-            <button className="flex-1 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 py-3 rounded-lg hover:border-red-500 dark:hover:border-red-400 hover:text-red-500 dark:hover:text-red-400 transition font-semibold">
-              Buy Now
-            </button>
-          </div>
         </div>
       </div>
     </div>
