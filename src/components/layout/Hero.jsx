@@ -4,17 +4,9 @@ const Hero = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   
   const thumbnailImages = [
-    // '/tumbnails/image8.jpeg',
     '/interiors/image2.png',
     '/interiors/image1.png',
-   // '/interiors/image3.png',
     '/interiors/image4.png',
-
-    // '/tumbnails/image3.jpeg',
-    // '/tumbnails/image4.jpeg',
-    // '/tumbnails/image5.jpeg',
-    // '/tumbnails/image6.jpeg',
-    // '/tumbnails/image7.jpeg',
   ]
 
   // Auto-rotate images every 3 seconds
@@ -39,29 +31,29 @@ const Hero = () => {
           className="w-full h-full object-cover transition-all duration-1000 ease-in-out"
         />
         <div className="absolute inset-0 bg-black/50"></div>
-      </div>
+            </div>
       {/* Desktop/tablet rotating gallery */}
       <div className="absolute inset-0 z-0 hidden md:block">
-        <img 
-          src={thumbnailImages[currentImageIndex]} 
+                      <img 
+                        src={thumbnailImages[currentImageIndex]} 
           alt={`Urban Edge Interior Design ${currentImageIndex + 1}`}
-          className="w-full h-full object-cover transition-all duration-1000 ease-in-out"
-        />
+                        className="w-full h-full object-cover transition-all duration-1000 ease-in-out"
+                      />
         <div className="absolute inset-0 bg-black/40"></div>
-      </div>
-
+                    </div>
+                    
       {/* Content overlay - Responsive placement */}
-      <div className="relative z-10 container mx-auto px-6 h-full flex flex-col justify-center md:justify-start">
-        <div className="flex flex-col items-center md:items-start md:justify-start h-full w-full md:w-2/3 md:max-w-xl text-center md:text-left pt-0 md:pt-16 md:pl-2">
-          <h1 className="text-3xl xs:text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-5 leading-tight drop-shadow-lg">
+      <div className="relative z-10 container mx-auto px-6 h-full flex flex-col justify-center md:justify-center">
+        <div className="flex flex-col items-center md:items-start md:justify-center h-full w-full md:w-2/3 md:max-w-2xl text-center md:text-left pt-0 md:pt-0 md:pl-16">
+          <h1 className="text-3xl xs:text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 md:mb-8 leading-tight drop-shadow-lg">
             Urban Edge<br className="hidden xs:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400">Interior Designs</span>
           </h1>
-          <p className="text-base xs:text-lg md:text-xl text-gray-200 mb-7 leading-relaxed max-w-md md:max-w-2xl drop-shadow-md">
+          <p className="text-base xs:text-lg md:text-xl text-gray-200 mb-8 md:mb-10 leading-relaxed max-w-md md:max-w-xl drop-shadow-md">
             Transform your space with modern, sophisticated, and functional interior solutions.<br className="hidden xs:inline" />
             We blend creativity and practicality to craft unique environments for urban living.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full max-w-xs sm:max-w-none mx-auto md:mx-0 md:justify-start">
+          <div className="flex flex-col sm:flex-row gap-4 w-full max-w-xs sm:max-w-none mx-auto md:mx-0 md:justify-start">
             <button className="bg-gradient-to-r from-red-500 to-orange-500 text-white px-8 py-3 md:py-4 rounded-full hover:from-red-600 hover:to-orange-600 transition transform hover:scale-105 font-semibold shadow-lg text-base md:text-lg">
               Enquire
             </button>
@@ -70,22 +62,22 @@ const Hero = () => {
             </button>
           </div>
         </div>
-      </div>
+                    </div>
 
       {/* Image navigation controls - only show on md and up */}
       <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 z-20 hidden md:flex">
         <div className="flex items-center bg-white/90 rounded-full shadow-lg px-4 py-2 space-x-3">
           {/* Left arrow */}
-          <button
-            onClick={() => setCurrentImageIndex(prev =>
-              prev === 0 ? thumbnailImages.length - 1 : prev - 1
-            )}
+                    <button
+                      onClick={() => setCurrentImageIndex(prev => 
+                        prev === 0 ? thumbnailImages.length - 1 : prev - 1
+                      )}
             className="p-1 rounded-full hover:bg-gray-200 transition"
-          >
+                    >
             <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                      </svg>
+                    </button>
           {/* Indicators */}
           <div className="flex items-center space-x-2">
             {thumbnailImages.map((_, index) => (
@@ -100,27 +92,27 @@ const Hero = () => {
             ))}
           </div>
           {/* Right arrow */}
-          <button
-            onClick={() => setCurrentImageIndex(prev =>
-              prev === thumbnailImages.length - 1 ? 0 : prev + 1
-            )}
+                    <button
+                      onClick={() => setCurrentImageIndex(prev => 
+                        prev === thumbnailImages.length - 1 ? 0 : prev + 1
+                      )}
             className="p-1 rounded-full hover:bg-gray-200 transition"
-          >
+                    >
             <svg className="w-6 h-6 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </button>
         </div>
       </div>
 
       {/* Progress bar - only show on md and up */}
       <div className="absolute bottom-0 left-0 w-full h-1 bg-white/20 z-20 hidden md:block">
-        <div 
-          className="h-full bg-white transition-all duration-300 ease-linear"
-          style={{ 
-            width: `${((currentImageIndex + 1) / thumbnailImages.length) * 100}%` 
-          }}
-        />
+                      <div 
+                        className="h-full bg-white transition-all duration-300 ease-linear"
+                        style={{ 
+                          width: `${((currentImageIndex + 1) / thumbnailImages.length) * 100}%` 
+                        }}
+                      />
       </div>
     </section>
   )

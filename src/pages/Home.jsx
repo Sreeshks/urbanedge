@@ -3,30 +3,37 @@ import Hero from '../components/layout/Hero'
 import ProductsSection from '../components/product/ProductsSection'
 import FeaturesSection from '../components/ui/FeaturesSection'
 import ProductModal from '../components/product/ProductModal'
-import { products, categories } from '../data/products'
+import { useProductData } from '../context/ProductDataContext'
 
 const Home = () => {
   const [activeCategory, setActiveCategory] = useState('all')
   const [selectedProduct, setSelectedProduct] = useState(null)
+  const { categories, products, loading, error } = useProductData()
 
-  const handleProductClick = (product) => {
-    setSelectedProduct(product)
-  }
+  const handleProductClick = (product) => setSelectedProduct(product)
+  const handleCloseModal = () => setSelectedProduct(null)
 
-  const handleCloseModal = () => {
-    setSelectedProduct(null)
-  }
+  // Filter products by category
+  const filteredProducts = activeCategory === 'all'
+    ? products
+    : products.filter(product => product.categoryid && product.categoryid._id === activeCategory)
 
   return (
     <>
       <Hero />
-      <ProductsSection
-        products={products}
-        categories={categories}
-        activeCategory={activeCategory}
-        onCategoryChange={setActiveCategory}
-        onProductClick={handleProductClick}
-      />
+      {loading ? (
+        <div className="pt-32 text-center text-lg text-gray-600 dark:text-gray-300">Loading products...</div>
+      ) : error ? (
+        <div className="pt-32 text-center text-lg text-red-500">{error}</div>
+      ) : (
+        <ProductsSection
+          products={filteredProducts}
+          categories={categories}
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+          onProductClick={handleProductClick}
+        />
+      )}
       <FeaturesSection />
       <ProductModal
         product={selectedProduct}

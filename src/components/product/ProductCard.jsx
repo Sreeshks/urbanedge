@@ -1,7 +1,18 @@
 import { formatPrice, formatRating, formatReviews, calculateDiscount } from '../../utils/formatters'
 
 const ProductCard = ({ product, onProductClick }) => {
-  const discount = calculateDiscount(product.originalPrice, product.price)
+  if (!product) return null;
+  const {
+    name = 'No Name',
+    price = 0,
+    originalPrice = 0,
+    image = '',
+    rating = 0,
+    reviews = 0,
+    badge = '',
+    categoryid = {}
+  } = product;
+  const discount = calculateDiscount(originalPrice, price)
 
   return (
     <div
@@ -10,13 +21,13 @@ const ProductCard = ({ product, onProductClick }) => {
     >
       <div className="relative">
         <img
-          src={product.image}
-          alt={product.name}
+          src={image || 'https://via.placeholder.com/400x400?text=No+Image'}
+          alt={name}
           className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
         />
-        {product.badge && (
+        {badge && (
           <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
-            {product.badge}
+            {badge}
           </div>
         )}
         <div className="absolute top-4 right-4 bg-white/90 dark:bg-gray-800/90 rounded-full p-2">
@@ -24,7 +35,7 @@ const ProductCard = ({ product, onProductClick }) => {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
           </svg>
         </div>
-        {product.originalPrice > product.price && (
+        {originalPrice > price && (
           <div className="absolute bottom-4 left-4 bg-green-500 text-white px-2 py-1 rounded text-xs font-semibold">
             {discount}% OFF
           </div>
@@ -32,14 +43,14 @@ const ProductCard = ({ product, onProductClick }) => {
       </div>
       <div className="p-6">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2 line-clamp-2">
-          {product.name}
+          {name}
         </h3>
         <div className="flex items-center mb-3">
           <div className="flex items-center">
             {[...Array(5)].map((_, i) => (
               <svg
                 key={i}
-                className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'text-yellow-400' : 'text-gray-300'}`}
+                className={`w-4 h-4 ${i < Math.floor(rating) ? 'text-yellow-400' : 'text-gray-300'}`}
                 fill="currentColor"
                 viewBox="0 0 20 20"
               >
@@ -48,17 +59,17 @@ const ProductCard = ({ product, onProductClick }) => {
             ))}
           </div>
           <span className="text-sm text-gray-500 dark:text-gray-400 ml-2">
-            ({formatReviews(product.reviews)})
+            ({formatReviews(reviews)})
           </span>
         </div>
         <div className="flex items-center justify-between">
           <div>
             <span className="text-2xl font-bold text-gray-900 dark:text-white">
-              {formatPrice(product.price)}
+              {formatPrice(price)}
             </span>
-            {product.originalPrice > product.price && (
+            {originalPrice > price && (
               <span className="text-sm text-gray-500 dark:text-gray-400 line-through ml-2">
-                {formatPrice(product.originalPrice)}
+                {formatPrice(originalPrice)}
               </span>
             )}
           </div>
