@@ -44,7 +44,7 @@ const Hero = () => {
                     
       {/* Content overlay - Responsive placement */}
       <div className="relative z-10 container mx-auto px-6 h-full flex flex-col justify-center md:justify-center">
-        <div className="flex flex-col items-center md:items-start md:justify-center h-full w-full md:w-2/3 md:max-w-2xl text-center md:text-left pt-0 md:pt-0 md:pl-16">
+        <div className="flex flex-col items-center md:items-start md:justify-center h-full w-full md:w-2/3 md:max-w-2xl text-center md:text-left pt-24 md:pt-0 md:pl-16">
           <h1 className="text-3xl xs:text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 md:mb-8 leading-tight drop-shadow-lg">
             Urban Edge<br className="hidden xs:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400">Interior Designs</span>
