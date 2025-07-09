@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useDarkMode } from '../../hooks/useDarkMode'
 import EnquiryModal from '../ui/EnquiryModal'
+import { useProductData } from '../../context/ProductDataContext'
 
 const navLinks = [
   { to: '/', label: 'Home', icon: (
@@ -27,7 +28,9 @@ const Navbar = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false)
   const location = useLocation()
+  const { categories } = useProductData()
 
   const isActive = (path) => location.pathname === path
 
@@ -93,21 +96,47 @@ const Navbar = () => {
               {navLinks[0].icon}
               <span>{navLinks[0].label}</span>
             </Link>
-            {/* Other nav links except About */}
-            {navLinks.slice(1).filter(link => link.label !== 'About').map((link) => (
-              <Link
-                key={link.label}
-                to={link.to}
-                className={`flex items-center space-x-1 px-2 py-1 rounded-lg font-medium transition-colors ${
-                  isActive(link.to)
+            {/* Products link */}
+            <Link
+              to="/products"
+              className={`flex items-center space-x-1 px-2 py-1 rounded-lg font-medium transition-colors ${
+                isActive('/products')
+                  ? 'text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-900/20'
+                  : 'text-gray-600 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-800'
+              }`}
+            >
+              {navLinks[1].icon}
+              <span>{navLinks[1].label}</span>
+            </Link>
+            {/* Categories dropdown */}
+            <div className="relative">
+              <button
+                onClick={() => setIsCategoryDropdownOpen((v) => !v)}
+                className={`flex items-center space-x-1 px-2 py-1 rounded-lg font-medium transition-colors focus:outline-none ${
+                  isActive('/categories')
                     ? 'text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-900/20'
                     : 'text-gray-600 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-800'
                 }`}
               >
-                {link.icon}
-                <span>{link.label}</span>
-              </Link>
-            ))}
+                {navLinks[2].icon}
+                <span>{navLinks[2].label}</span>
+                <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              {isCategoryDropdownOpen && categories && categories.length > 0 && (
+                <div className="absolute left-0 mt-2 w-48 bg-white dark:bg-gray-900 rounded-lg shadow-lg py-2 z-50">
+                  {categories.filter(c => c._id !== 'all').map((category) => (
+                    <Link
+                      key={category._id}
+                      to={category._id === 'all' ? '/products' : `/products?category=${category._id}`}
+                      className="block px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+                      onClick={() => setIsCategoryDropdownOpen(false)}
+                    >
+                      {category.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
             {/* About link last */}
             <Link
               to="/about"

@@ -6,13 +6,18 @@ const ProductCard = ({ product, onProductClick }) => {
     name = 'No Name',
     price = 0,
     originalPrice = 0,
+    offerprice = null,
     image = '',
     rating = 0,
     reviews = 0,
     badge = '',
     categoryid = {}
   } = product;
-  const discount = calculateDiscount(originalPrice, price)
+
+  // Determine which price to show
+  const displayPrice = offerprice && offerprice < price ? offerprice : price;
+  const showOriginal = offerprice && offerprice < price;
+  const discount = showOriginal ? Math.round(((price - offerprice) / price) * 100) : null;
 
   return (
     <div
@@ -35,7 +40,7 @@ const ProductCard = ({ product, onProductClick }) => {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
           </svg>
         </div>
-        {originalPrice > price && (
+        {showOriginal && (
           <div className="absolute bottom-4 left-4 bg-green-500 text-white px-2 py-1 rounded text-xs font-semibold">
             {discount}% OFF
           </div>
@@ -62,20 +67,15 @@ const ProductCard = ({ product, onProductClick }) => {
             ({formatReviews(reviews)})
           </span>
         </div>
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="text-2xl font-bold text-gray-900 dark:text-white">
+        <div className="flex items-center gap-3">
+          <span className="text-2xl font-bold text-gray-900 dark:text-white">
+            {formatPrice(displayPrice)}
+          </span>
+          {showOriginal && (
+            <span className="text-sm text-gray-500 dark:text-gray-400 line-through">
               {formatPrice(price)}
             </span>
-            {originalPrice > price && (
-              <span className="text-sm text-gray-500 dark:text-gray-400 line-through ml-2">
-                {formatPrice(originalPrice)}
-              </span>
-            )}
-          </div>
-          <button className="bg-gradient-to-r from-red-500 to-orange-500 text-white px-4 py-2 rounded-lg hover:from-red-600 hover:to-orange-600 transition font-semibold">
-            Add to Cart
-          </button>
+          )}
         </div>
       </div>
     </div>
