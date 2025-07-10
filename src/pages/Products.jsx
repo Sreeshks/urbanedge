@@ -1,13 +1,26 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import ProductsSection from '../components/product/ProductsSection'
 import ProductModal from '../components/product/ProductModal'
 import { useProductData } from '../context/ProductDataContext'
 import ProductSkeleton from '../components/product/ProductSkeleton';
 
 const Products = () => {
+  const location = useLocation();
   const [activeCategory, setActiveCategory] = useState('all')
   const [selectedProduct, setSelectedProduct] = useState(null)
   const { categories, products, loading, error } = useProductData()
+
+  // Sync activeCategory with URL query param
+  useEffect(() => {
+    const params = new URLSearchParams(location.search)
+    const urlCategory = params.get('category')
+    if (urlCategory) {
+      setActiveCategory(urlCategory)
+    } else {
+      setActiveCategory('all')
+    }
+  }, [location.search])
 
   const handleProductClick = (product) => setSelectedProduct(product)
   const handleCloseModal = () => setSelectedProduct(null)
