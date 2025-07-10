@@ -28,7 +28,7 @@ const Products = () => {
   }
 
   return (
-    <div className="pt-24">
+    <div className="pt-20">
       <ProductsSection
         products={filteredProducts}
         categories={categories}

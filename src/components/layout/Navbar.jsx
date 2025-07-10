@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useDarkMode } from '../../hooks/useDarkMode'
 import EnquiryModal from '../ui/EnquiryModal'
 import { useProductData } from '../../context/ProductDataContext'
@@ -29,22 +29,36 @@ const Navbar = () => {
   const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false)
+  const [showSuggestions, setShowSuggestions] = useState(false)
   const location = useLocation()
   const { categories } = useProductData()
+  const navigate = useNavigate()
 
   const isActive = (path) => location.pathname === path
+
+  // Filtered category suggestions
+  const categorySuggestions = (categories || [])
+    .filter(c => c._id !== 'all' && c.name && c.name.toLowerCase().includes(searchQuery.toLowerCase()))
+    .slice(0, 6)
 
   // Handlers
   const handleSearch = (e) => {
     e.preventDefault()
     if (searchQuery.trim()) {
-      // Implement search logic
+      // Optionally implement product search here
     }
   }
   const openSearch = () => setIsSearchOpen(true)
   const closeSearch = () => setIsSearchOpen(false)
   const toggleMobileMenu = () => setIsMobileMenuOpen((v) => !v)
   const closeMobileMenu = () => setIsMobileMenuOpen(false)
+
+  const handleSuggestionClick = (category) => {
+    setSearchQuery('')
+    setShowSuggestions(false)
+    setIsSearchOpen(false)
+    navigate(`/products?category=${category._id}`)
+  }
 
   return (
     <>
@@ -62,8 +76,46 @@ const Navbar = () => {
             <span className="hidden sm:block text-xl font-bold text-gray-800 dark:text-white">Urban edge interior</span>
           </Link>
 
+          {/* Mobile Search Bar (always visible, compact) */}
+          <div className="flex-1 flex md:hidden items-center justify-center relative px-2">
+            <form onSubmit={handleSearch} className="w-full max-w-xs">
+              <div className="relative">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => { setSearchQuery(e.target.value); setShowSuggestions(true); }}
+                  onFocus={() => setShowSuggestions(true)}
+                  onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
+                  placeholder="Search..."
+                  className="w-full pl-8 pr-2 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-sm"
+                  style={{ minWidth: '120px' }}
+                />
+                <div className="absolute inset-y-0 left-0 pl-2 flex items-center pointer-events-none">
+                  <svg className="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </div>
+                {/* Category suggestions dropdown */}
+                {showSuggestions && searchQuery && categorySuggestions.length > 0 && (
+                  <div className="absolute left-0 right-0 top-full bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg mt-1 z-50">
+                    {categorySuggestions.map((cat) => (
+                      <button
+                        key={cat._id}
+                        type="button"
+                        onMouseDown={() => handleSuggestionClick(cat)}
+                        className="block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200"
+                      >
+                        {cat.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </form>
+          </div>
+
           {/* Desktop Search Bar (centered between logo and nav) */}
-          <div className="hidden lg:flex flex-1 max-w-md mx-6">
+          <div className="hidden lg:flex flex-1 max-w-md mx-6 relative">
             <form onSubmit={handleSearch} className="w-full">
               <div className="relative group">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -74,10 +126,27 @@ const Navbar = () => {
                 <input
                   type="text"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search for products..."
+                  onChange={(e) => { setSearchQuery(e.target.value); setShowSuggestions(true); }}
+                  onFocus={() => setShowSuggestions(true)}
+                  onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
+                  placeholder="Search for products or categories..."
                   className="w-full pl-10 pr-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-200"
                 />
+                {/* Category suggestions dropdown */}
+                {showSuggestions && searchQuery && categorySuggestions.length > 0 && (
+                  <div className="absolute left-0 right-0 top-full bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg mt-1 z-50">
+                    {categorySuggestions.map((cat) => (
+                      <button
+                        key={cat._id}
+                        type="button"
+                        onMouseDown={() => handleSuggestionClick(cat)}
+                        className="block w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200"
+                      >
+                        {cat.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </form>
           </div>
@@ -175,32 +244,6 @@ const Navbar = () => {
 
           {/* Mobile Actions */}
           <div className="flex md:hidden items-center space-x-2">
-            {/* Search Icon */}
-            <button
-              onClick={openSearch}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-              aria-label="Open search"
-            >
-              <svg className="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </button>
-            {/* Mobile Dark Mode Toggle (grouped with search icon) */}
-            <button
-              onClick={toggleDarkMode}
-              className="p-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-              aria-label="Toggle dark mode"
-            >
-              {darkMode ? (
-                <svg className="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-              ) : (
-                <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                </svg>
-              )}
-            </button>
             {/* Hamburger Menu */}
             <button
               onClick={toggleMobileMenu}
@@ -266,7 +309,35 @@ const Navbar = () => {
         {isMobileMenuOpen && (
           <div className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm animate-fadeIn">
             <div className="fixed top-0 right-0 w-4/5 max-w-xs h-full bg-white dark:bg-gray-900 shadow-lg flex flex-col justify-between animate-slideInRight">
-              <div className="pt-16 px-4 flex-1 overflow-y-auto text-left">
+              {/* Close button and dark mode toggle at the top */}
+              <div className="flex items-center justify-between px-4 pt-4 pb-2 border-b border-gray-200 dark:border-gray-700">
+                <button
+                  onClick={closeMobileMenu}
+                  className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                  aria-label="Close menu"
+                >
+                  <svg className="w-6 h-6 text-gray-700 dark:text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+                {/* Dark Mode Toggle inside menu */}
+                <button
+                  onClick={toggleDarkMode}
+                  className="p-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors ml-2"
+                  aria-label="Toggle dark mode"
+                >
+                  {darkMode ? (
+                    <svg className="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                  ) : (
+                    <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                  )}
+                </button>
+              </div>
+              <div className="pt-4 px-4 flex-1 overflow-y-auto text-left">
                 <div className="flex flex-col space-y-2">
                   <Link
                     to="/"

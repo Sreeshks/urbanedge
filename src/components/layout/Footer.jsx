@@ -5,8 +5,12 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center space-x-3 mb-4">
-              <div className="w-8 h-8 bg-gradient-to-br from-red-500 to-orange-500 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">AT</span>
+              <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center">
+                <img 
+                  src="/logo/logo.jpeg" 
+                  alt="Urban Edge Interior Logo" 
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div>
                 <div className="text-xl font-bold">Urban edge interior</div>
