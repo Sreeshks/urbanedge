@@ -39,22 +39,46 @@ const FeaturesSection = () => {
   ]
 
   return (
-    <section className="py-16 bg-white dark:bg-gray-900">
-      <div className="container mx-auto px-6">
-        <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">Why Choose Urban edge interior</h2>
-        <div className="grid md:grid-cols-4 gap-8">
-          {features.map((feature, index) => (
-            <div key={index} className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                {feature.icon}
+    <>
+      <section className="py-16 bg-white dark:bg-gray-900">
+        <div className="container mx-auto px-6">
+          <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">Why Choose Urban edge interior</h2>
+          <div className="grid md:grid-cols-4 gap-8">
+            {features.map((feature, index) => (
+              <div key={index} className="text-center">
+                <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                  {feature.icon}
+                </div>
+                <h3 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white">{feature.title}</h3>
+                <p className="text-gray-600 dark:text-gray-300">{feature.description}</p>
               </div>
-              <h3 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white">{feature.title}</h3>
-              <p className="text-gray-600 dark:text-gray-300">{feature.description}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+      {/* Location Section */}
+      <section className="py-8 bg-white dark:bg-gray-900">
+        <div className="container mx-auto px-6 text-center">
+          <h3 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white">Our Location</h3>
+          <p className="mb-4 text-gray-700 dark:text-gray-300">
+            Aluva Perumbavoor Private Bus Route, South Vazhakulam, Ernakulam - 683105<br/>
+            (Near Sastha Mangalam Temple, South Vazhakulam)
+          </p>
+          <div className="w-full flex justify-center">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930.187393698614!2d76.4134608!3d10.0888181!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b08094a9d6849e1%3A0xea77a1ba0522722!2sSS%20INTERIOR!5e0!3m2!1sen!2sin!4v1718030000000!5m2!1sen!2sin"
+              width="100%"
+              height="350"
+              style={{ border: 0, borderRadius: '1rem', boxShadow: '0 2px 16px rgba(0,0,0,0.08)' }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="SS INTERIOR Location"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }
 

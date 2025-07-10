@@ -20,7 +20,7 @@ const Footer = () => {
             <p className="text-gray-400 mb-4">Your trusted source for authentic Asian products since 1995.</p>
             <div className="flex space-x-4">
               <a href="#" className="text-gray-400 hover:text-red-400 transition">Facebook</a>
-              <a href="#" className="text-gray-400 hover:text-red-400 transition">Instagram</a>
+              <a href="https://www.instagram.com/ss_interior_and_furniture_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-400 transition">Instagram</a>
               <a href="#" className="text-gray-400 hover:text-red-400 transition">Twitter</a>
             </div>
           </div>

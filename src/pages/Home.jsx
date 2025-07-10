@@ -19,6 +19,18 @@ const Home = () => {
     ? products
     : products.filter(product => product.categoryid && product.categoryid._id === activeCategory)
 
+  // Instagram Reels Section
+  const instagramReelIds = [
+    "Cow7iCjgy5p",
+    "CoZpwIOggtf",
+    "CnJH9p2pk8g",
+    "CmLQGAQAAcU",
+    "Cl5UrmnAcqI",
+    "Cl2qbXwgIIJ",
+    "ClbVUVWg82W",
+    "ClQHXgkg-PG"
+  ];
+
   return (
     <>
       <Hero />
@@ -36,6 +48,28 @@ const Home = () => {
         />
       )}
       <FeaturesSection />
+      <section className="py-12 bg-white dark:bg-gray-900">
+        <div className="container mx-auto px-6">
+          <h2 className="text-3xl font-bold text-center mb-8 text-gray-900 dark:text-white">
+            See Our Products in Action
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            {instagramReelIds.map((id) => (
+              <div key={id} className="flex justify-center">
+                <div className="aspect-[9/16] w-full max-w-[340px] rounded-xl overflow-hidden shadow">
+                  <iframe
+                    src={`https://www.instagram.com/reel/${id}/embed`}
+                    allow="autoplay; encrypted-media"
+                    allowFullScreen
+                    title={`Instagram Reel ${id}`}
+                    className="w-full h-full border-0"
+                  ></iframe>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
       <ProductModal
         product={selectedProduct}
         isOpen={!!selectedProduct}
