@@ -26,7 +26,7 @@ const Hero = () => {
       {/* Mobile background image */}
       <div className="absolute inset-0 z-0 md:hidden">
         <img 
-          src="/tumbnails/mobile/image1.jpeg" 
+          src="/tumbnails/mobile/image1.png" 
           alt="Urban Edge Interior Mobile"
           className="w-full h-full object-cover transition-all duration-1000 ease-in-out"
         />
