@@ -27,8 +27,8 @@ const Home = () => {
     "CmLQGAQAAcU",
     "Cl5UrmnAcqI",
     "Cl2qbXwgIIJ",
-    "ClbVUVWg82W",
-    "ClQHXgkg-PG"
+    // "ClbVUVWg82W",
+    // "ClQHXgkg-PG"
   ];
 
   return (
@@ -53,10 +53,11 @@ const Home = () => {
           <h2 className="text-3xl font-bold text-center mb-8 text-gray-900 dark:text-white">
             See Our Products in Action
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {instagramReelIds.map((id) => (
-              <div key={id} className="flex justify-center">
-                <div className="aspect-[9/16] w-full max-w-[340px] rounded-xl overflow-hidden shadow">
+          <div>
+            {/* Mobile: horizontal scroll with snap */}
+            <div className="flex flex-row overflow-x-auto space-x-4 md:hidden pb-2 snap-x snap-mandatory">
+              {instagramReelIds.map((id) => (
+                <div key={id} className="flex-shrink-0 w-56 aspect-[9/16] rounded-xl overflow-hidden shadow snap-center">
                   <iframe
                     src={`https://www.instagram.com/reel/${id}/embed`}
                     allow="autoplay; encrypted-media"
@@ -65,8 +66,24 @@ const Home = () => {
                     className="w-full h-full border-0"
                   ></iframe>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+            {/* Desktop: grid */}
+            <div className="hidden md:grid grid-cols-2 md:grid-cols-3 gap-6">
+              {instagramReelIds.map((id) => (
+                <div key={id} className="flex justify-center">
+                  <div className="aspect-[9/16] w-full max-w-[340px] rounded-xl overflow-hidden shadow">
+                    <iframe
+                      src={`https://www.instagram.com/reel/${id}/embed`}
+                      allow="autoplay; encrypted-media"
+                      allowFullScreen
+                      title={`Instagram Reel ${id}`}
+                      className="w-full h-full border-0"
+                    ></iframe>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
