@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ProductsSection from '../components/product/ProductsSection'
 import ProductModal from '../components/product/ProductModal'
 import { useProductData } from '../context/ProductDataContext'
+import ProductSkeleton from '../components/product/ProductSkeleton';
 
 const Products = () => {
   const [activeCategory, setActiveCategory] = useState('all')
@@ -17,7 +18,7 @@ const Products = () => {
     : products.filter(product => product.categoryid && product.categoryid._id === activeCategory)
 
   if (loading) {
-    return <div className="pt-32 text-center text-lg text-gray-600 dark:text-gray-300">Loading products...</div>
+    return <div className="pt-8"><ProductSkeleton count={8} /></div>;
   }
   if (error) {
     return <div className="pt-32 text-center text-lg text-red-500">{error}</div>

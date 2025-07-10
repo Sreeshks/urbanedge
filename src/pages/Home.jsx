@@ -4,6 +4,7 @@ import ProductsSection from '../components/product/ProductsSection'
 import FeaturesSection from '../components/ui/FeaturesSection'
 import ProductModal from '../components/product/ProductModal'
 import { useProductData } from '../context/ProductDataContext'
+import ProductSkeleton from '../components/product/ProductSkeleton';
 
 const Home = () => {
   const [activeCategory, setActiveCategory] = useState('all')
@@ -22,7 +23,7 @@ const Home = () => {
     <>
       <Hero />
       {loading ? (
-        <div className="pt-32 text-center text-lg text-gray-600 dark:text-gray-300">Loading products...</div>
+        <div className="pt-8"><ProductSkeleton count={8} /></div>
       ) : error ? (
         <div className="pt-32 text-center text-lg text-red-500">{error}</div>
       ) : (

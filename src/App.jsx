@@ -5,20 +5,25 @@ import Footer from './components/layout/Footer'
 import Home from './pages/Home'
 import Products from './pages/Products'
 import About from './pages/About'
+import WhatsAppButton from './components/ui/WhatsAppButton';
 
 function App() {
   return (
-    <Router>
-      <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/about" element={<About />} />
-        </Routes>
-        <Footer />
-      </div>
-    </Router>
+    <>
+      <Router>
+        <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/about" element={<About />} />
+          </Routes>
+          <Footer />
+        </div>
+      </Router>
+      {/* WhatsApp floating button */}
+      <WhatsAppButton />
+    </>
   )
 }
 
