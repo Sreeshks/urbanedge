@@ -5,6 +5,7 @@ import EnquiryModal from '../ui/EnquiryModal'
 const Hero = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false)
+  const [showScrollIndicator, setShowScrollIndicator] = useState(true)
   const navigate = useNavigate()
   
   const thumbnailImages = [
@@ -24,12 +25,35 @@ const Hero = () => {
     return () => clearInterval(interval)
   }, [thumbnailImages.length])
 
+  // Handle scroll to hide scroll indicator
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY
+      if (scrollY > 100) { // Hide after scrolling 100px
+        setShowScrollIndicator(false)
+      } else {
+        setShowScrollIndicator(true)
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
   const handleEnquireClick = () => {
     setIsEnquiryModalOpen(true)
   }
 
   const handleViewCategoriesClick = () => {
     navigate('/products')
+  }
+
+  const handleScrollDown = () => {
+    // Smooth scroll to the next section
+    const nextSection = document.querySelector('.products-section') || document.querySelector('section:nth-of-type(2)')
+    if (nextSection) {
+      nextSection.scrollIntoView({ behavior: 'smooth' })
+    }
   }
 
   return (
@@ -81,6 +105,52 @@ const Hero = () => {
               </button>
             </div>
           </div>
+        </div>
+
+        {/* Mobile Scroll Down Indicator */}
+        <div className={`absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 md:hidden transition-all duration-500 ${
+          showScrollIndicator ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
+        }`}>
+          <button
+            onClick={handleScrollDown}
+            className="flex flex-col items-center text-white animate-bounce hover:animate-none transition-all duration-300 group"
+          >
+            <span className="text-xs font-medium mb-2 opacity-80 group-hover:opacity-100">Scroll Down</span>
+            <div className="w-6 h-10 border-2 border-white rounded-full flex justify-center">
+              <div className="w-1 h-3 bg-white rounded-full mt-2 animate-pulse"></div>
+            </div>
+            <svg 
+              className="w-4 h-4 mt-1 animate-bounce" 
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Desktop Scroll Down Indicator */}
+        <div className={`absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 hidden md:block transition-all duration-500 ${
+          showScrollIndicator ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
+        }`}>
+          <button
+            onClick={handleScrollDown}
+            className="flex flex-col items-center text-white animate-bounce hover:animate-none transition-all duration-300 group"
+          >
+            <span className="text-sm font-medium mb-2 opacity-80 group-hover:opacity-100">Discover More</span>
+            <div className="w-8 h-12 border-2 border-white rounded-full flex justify-center">
+              <div className="w-1.5 h-4 bg-white rounded-full mt-3 animate-pulse"></div>
+            </div>
+            <svg 
+              className="w-5 h-5 mt-2 animate-bounce" 
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </button>
         </div>
 
         {/* Image navigation controls - only show on md and up */}

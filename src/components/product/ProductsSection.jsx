@@ -1,4 +1,5 @@
 import ProductCard from './ProductCard'
+import MobileProductScroll from './MobileProductScroll'
 import { useState } from 'react'
 
 const ProductsSection = ({ products, categories, activeCategory, onCategoryChange }) => {
@@ -28,6 +29,10 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
   } else if (sort === 'price-desc') {
     filteredProducts.sort((a, b) => (b.offerprice || b.price) - (a.offerprice || a.price))
   }
+
+  // Get current category name for mobile scroll
+  const currentCategory = categories?.find(cat => cat._id === activeCategory)
+  const categoryName = currentCategory?.name || 'All'
 
   return (
     <div className="flex flex-col md:flex-row md:items-start gap-6">
@@ -295,13 +300,20 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
               {filteredProducts.length} products found
             </div>
           </div>
+
+          {/* Mobile Horizontal Product Scroll */}
+          <MobileProductScroll 
+            products={filteredProducts.slice(0, 10)} // Show first 10 products in scroll
+            categoryName={categoryName}
+          />
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {Array.isArray(filteredProducts) && filteredProducts.length > 0 ? (
               filteredProducts.map((product) => (
-              <ProductCard
+                <ProductCard
                   key={product._id}
-                product={product}
-              />
+                  product={product}
+                />
               ))
             ) : (
               <div className="col-span-full text-center text-gray-500">No products available.</div>

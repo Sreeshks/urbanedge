@@ -7,12 +7,14 @@ import Products from './pages/Products'
 import About from './pages/About'
 import ProductDetail from './pages/ProductDetail'
 import SearchResults from './pages/SearchResults'
-import WhatsAppButton from './components/ui/WhatsAppButton';
+import WhatsAppButton from './components/ui/WhatsAppButton'
+import ScrollToTop from './components/ui/ScrollToTop'
 
 function App() {
   return (
     <>
       <Router>
+        <ScrollToTop />
         <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
           <Navbar />
           <Routes>
