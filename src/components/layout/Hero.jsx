@@ -130,28 +130,7 @@ const Hero = () => {
           </button>
         </div>
 
-        {/* Desktop Scroll Down Indicator */}
-        <div className={`absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 hidden md:block transition-all duration-500 ${
-          showScrollIndicator ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
-        }`}>
-          <button
-            onClick={handleScrollDown}
-            className="flex flex-col items-center text-white animate-bounce hover:animate-none transition-all duration-300 group"
-          >
-            <span className="text-sm font-medium mb-2 opacity-80 group-hover:opacity-100">Discover More</span>
-            <div className="w-8 h-12 border-2 border-white rounded-full flex justify-center">
-              <div className="w-1.5 h-4 bg-white rounded-full mt-3 animate-pulse"></div>
-            </div>
-            <svg 
-              className="w-5 h-5 mt-2 animate-bounce" 
-              fill="none" 
-              stroke="currentColor" 
-              viewBox="0 0 24 24"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </button>
-        </div>
+        {/* Desktop Scroll Down Indicator - Removed */}
 
         {/* Image navigation controls - only show on md and up */}
         <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 z-20 hidden md:flex">
