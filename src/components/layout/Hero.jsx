@@ -9,7 +9,7 @@ const Hero = () => {
   const navigate = useNavigate()
   
   const thumbnailImages = [
-    '/interiors/image2.png',
+    'tumbnails/image2.jpg',
     '/interiors/image1.png',
     '/interiors/image4.png',
   ]

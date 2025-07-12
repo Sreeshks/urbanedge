@@ -14,7 +14,7 @@ const Footer = () => {
               </div>
               <div>
                 <div className="text-xl font-bold">Urban edge interior</div>
-                <div className="text-xs text-gray-400">Premium Asian Products</div>
+                
               </div>
             </div>
             <p className="text-gray-400 mb-4">Your trusted source for authentic Asian products since 1995.</p>
