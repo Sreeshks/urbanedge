@@ -1,14 +1,12 @@
 import { useState, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import ProductsSection from '../components/product/ProductsSection'
-import ProductModal from '../components/product/ProductModal'
 import { useProductData } from '../context/ProductDataContext'
 import ProductSkeleton from '../components/product/ProductSkeleton';
 
 const Products = () => {
   const location = useLocation();
   const [activeCategory, setActiveCategory] = useState('all')
-  const [selectedProduct, setSelectedProduct] = useState(null)
   const { categories, products, loading, error } = useProductData()
 
   // Sync activeCategory with URL query param
@@ -21,9 +19,6 @@ const Products = () => {
       setActiveCategory('all')
     }
   }, [location.search])
-
-  const handleProductClick = (product) => setSelectedProduct(product)
-  const handleCloseModal = () => setSelectedProduct(null)
 
   // Filter products by category
   const filteredProducts = activeCategory === 'all'
@@ -47,12 +42,6 @@ const Products = () => {
         categories={categories}
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}
-        onProductClick={handleProductClick}
-      />
-      <ProductModal
-        product={selectedProduct}
-        isOpen={!!selectedProduct}
-        onClose={handleCloseModal}
       />
     </div>
   )

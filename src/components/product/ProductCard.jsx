@@ -1,6 +1,9 @@
 import { formatPrice, formatRating, formatReviews, calculateDiscount } from '../../utils/formatters'
+import { useNavigate } from 'react-router-dom'
 
-const ProductCard = ({ product, onProductClick }) => {
+const ProductCard = ({ product }) => {
+  const navigate = useNavigate()
+  
   if (!product) return null;
   const {
     name = 'No Name',
@@ -19,10 +22,14 @@ const ProductCard = ({ product, onProductClick }) => {
   const showOriginal = offerprice && offerprice < price;
   const discount = showOriginal ? Math.round(((price - offerprice) / price) * 100) : null;
 
+  const handleProductClick = () => {
+    navigate(`/product/${product._id}`)
+  }
+
   return (
     <div
       className="bg-white dark:bg-gray-700 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden group cursor-pointer"
-      onClick={() => onProductClick(product)}
+      onClick={handleProductClick}
     >
       <div className="relative">
         <img

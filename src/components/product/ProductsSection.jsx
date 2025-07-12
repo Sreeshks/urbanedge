@@ -1,7 +1,7 @@
 import ProductCard from './ProductCard'
 import { useState } from 'react'
 
-const ProductsSection = ({ products, categories, activeCategory, onCategoryChange, onProductClick }) => {
+const ProductsSection = ({ products, categories, activeCategory, onCategoryChange }) => {
   const [sort, setSort] = useState('default')
   const [showMobileFilter, setShowMobileFilter] = useState(false)
   const [minPrice, setMinPrice] = useState('')
@@ -301,7 +301,6 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
                 <ProductCard
                   key={product._id}
                   product={product}
-                  onProductClick={onProductClick}
                 />
               ))
             ) : (
