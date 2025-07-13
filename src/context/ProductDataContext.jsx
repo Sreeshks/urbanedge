@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { API_ENDPOINTS } from '../config/api';
 
 const ProductDataContext = createContext();
 
@@ -14,8 +15,8 @@ export const ProductDataProvider = ({ children }) => {
     setLoading(true);
     setError(null);
     Promise.all([
-      fetch('https://asian-traders-backend.onrender.com/category').then(res => res.json()),
-      fetch('https://asian-traders-backend.onrender.com/product').then(res => res.json())
+      fetch(API_ENDPOINTS.CATEGORIES).then(res => res.json()),
+      fetch(API_ENDPOINTS.PRODUCTS).then(res => res.json())
     ])
       .then(([catData, prodData]) => {
         if (catData.success && prodData.success) {
