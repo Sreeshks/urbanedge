@@ -17,7 +17,7 @@ const Footer = () => {
                 
               </div>
             </div>
-            <p className="text-gray-400 mb-4">Your trusted source for authentic Asian products since 1995.</p>
+            <p className="text-gray-400 mb-4">Your trusted source for authentic Urbanedge products</p>
             <div className="flex space-x-4">
               <a href="#" className="text-gray-400 hover:text-red-400 transition">Facebook</a>
               <a href="https://www.instagram.com/ss_interior_and_furniture_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-red-400 transition">Instagram</a>
@@ -36,19 +36,18 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-4">Customer Service</h4>
             <ul className="space-y-2">
-              <li><a href="#" className="text-gray-400 hover:text-white transition">Help Center</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition">Returns & Exchanges</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition">Shipping Info</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition">Size Guide</a></li>
+              <li><a href="#" className="text-gray-400 hover:text-white transition">Home Delivery</a></li>
+              <li><a href="#" className="text-gray-400 hover:text-white transition">All Kerala Services</a></li>
+              <li><a href="#" className="text-gray-400 hover:text-white transition">Warranty</a></li>
+              <li><a href="#" className="text-gray-400 hover:text-white transition">Premium Quality Products</a></li>
             </ul>
           </div>
           <div>
             <h4 className="text-lg font-semibold mb-4">Contact Info</h4>
             <ul className="space-y-2 text-gray-400">
-              <li>123 Asian Market Street</li>
-              <li>City, State 12345</li>
-              <li>contact@asiantraders.com</li>
-              <li>+1 (555) 123-4567</li>
+              <li>Urban edge interior Aluva</li>
+              <li>contact@urabanedgeinterior.com</li>
+              <li>8078037871</li>
             </ul>
           </div>
         </div>

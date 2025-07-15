@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { formatPrice } from '../utils/formatters'
 import { useProductData } from '../context/ProductDataContext'
+import EnquiryModal from '../components/ui/EnquiryModal'
 
 const ProductDetail = () => {
   const { productId } = useParams()
@@ -9,6 +10,7 @@ const ProductDetail = () => {
   const { products, loading, error } = useProductData()
   const [selectedImageIndex, setSelectedImageIndex] = useState(0)
   const [product, setProduct] = useState(null)
+  const [isEnquiryOpen, setIsEnquiryOpen] = useState(false)
 
   useEffect(() => {
     if (products.length > 0 && productId) {
@@ -238,7 +240,10 @@ const ProductDetail = () => {
 
             {/* Action Buttons */}
             <div className="space-y-4 pt-4">
-              <button className="w-full bg-gradient-to-r from-red-500 to-orange-500 text-white py-4 px-6 rounded-lg hover:from-red-600 hover:to-orange-600 transition font-semibold text-lg shadow-lg">
+              <button 
+                className="w-full bg-gradient-to-r from-red-500 to-orange-500 text-white py-4 px-6 rounded-lg hover:from-red-600 hover:to-orange-600 transition font-semibold text-lg shadow-lg"
+                onClick={() => setIsEnquiryOpen(true)}
+              >
                 Enquire About This Product
               </button>
               <button 
@@ -251,6 +256,12 @@ const ProductDetail = () => {
           </div>
         </div>
       </div>
+      {/* Enquiry Modal */}
+      <EnquiryModal 
+        isOpen={isEnquiryOpen} 
+        onClose={() => setIsEnquiryOpen(false)} 
+        product={product}
+      />
     </div>
   )
 }

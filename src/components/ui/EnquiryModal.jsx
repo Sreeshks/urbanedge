@@ -1,6 +1,12 @@
 import { useState } from 'react'
+import emailjs from 'emailjs-com'
 
-const EnquiryModal = ({ isOpen, onClose }) => {
+const PUBLIC_KEY = 'UXeuN5W19piS9rqxw'
+const SERVICE_ID = 'service_d4ujlsn'
+const TEMPLATE_ID = 'template_9q5lfcd'
+
+// Accept product as a prop (optional)
+const EnquiryModal = ({ isOpen, onClose, product }) => {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -8,6 +14,7 @@ const EnquiryModal = ({ isOpen, onClose }) => {
     message: ''
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [status, setStatus] = useState(null) // success | error | null
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -20,25 +27,44 @@ const EnquiryModal = ({ isOpen, onClose }) => {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setIsSubmitting(true)
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    
-    // Here you would typically send the data to your backend
-    console.log('Enquiry submitted:', formData)
-    
-    // Reset form and close modal
-    setFormData({ name: '', phone: '', email: '', message: '' })
-    setIsSubmitting(false)
-    onClose()
-    
-    // Show success message (you can use toast notification here)
-    alert('Thank you for your enquiry! We will get back to you soon.')
+    setStatus(null)
+
+    // Prepare template params for EmailJS
+    const templateParams = {
+      user_name: formData.name,
+      user_email: formData.email,
+      user_phone: formData.phone,
+      message: formData.message,
+      // Product details if available
+      product_name: product?.name || '',
+      product_id: product?._id || '',
+      product_price: product?.price ? `₹${product.price}` : '',
+    }
+
+    try {
+      await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        templateParams,
+        PUBLIC_KEY
+      )
+      setStatus('success')
+      setFormData({ name: '', phone: '', email: '', message: '' })
+      setTimeout(() => {
+        setStatus(null)
+        setIsSubmitting(false)
+        onClose()
+      }, 1500)
+    } catch (error) {
+      setStatus('error')
+      setIsSubmitting(false)
+    }
   }
 
   const handleClose = () => {
     if (!isSubmitting) {
       setFormData({ name: '', phone: '', email: '', message: '' })
+      setStatus(null)
       onClose()
     }
   }
@@ -67,6 +93,18 @@ const EnquiryModal = ({ isOpen, onClose }) => {
               </svg>
             </button>
           </div>
+
+          {/* Product details if available */}
+          {product && (
+            <div className="mb-4 p-3 bg-gray-100 dark:bg-gray-700 rounded-lg">
+              <div className="font-semibold text-gray-800 dark:text-white mb-1">Enquiring about:</div>
+              <div className="text-gray-700 dark:text-gray-200 text-sm">
+                <div><strong>Product:</strong> {product.name}</div>
+                {product.price && <div><strong>Price:</strong> ₹{product.price}</div>}
+                {/* Product ID is hidden from UI but still sent in email */}
+              </div>
+            </div>
+          )}
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -161,6 +199,18 @@ const EnquiryModal = ({ isOpen, onClose }) => {
               )}
             </button>
           </form>
+
+          {/* Status Message */}
+          {status === 'success' && (
+            <div className="mt-4 text-green-600 dark:text-green-400 text-center font-medium">
+              Thank you for your enquiry! We will get back to you soon.
+            </div>
+          )}
+          {status === 'error' && (
+            <div className="mt-4 text-red-600 dark:text-red-400 text-center font-medium">
+              Sorry, something went wrong. Please try again later.
+            </div>
+          )}
 
           {/* Footer */}
           <div className="mt-6 text-center">
