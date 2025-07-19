@@ -16,14 +16,13 @@ const Home = () => {
 
   // Instagram Reels Section
   const instagramReelIds = [
-    "Cow7iCjgy5p",
-    "CoZpwIOggtf",
-    "CnJH9p2pk8g",
-    "CmLQGAQAAcU",
-    "Cl5UrmnAcqI",
-    "Cl2qbXwgIIJ",
-    // "ClbVUVWg82W",
-    // "ClQHXgkg-PG"
+    "DK1e-DORg7P",
+    "DK1e-DORg7P",
+    "DJrMj_wT2HC",
+    "DIx-uKJxzBB",
+    "DF8LtcDThSB",
+    "DFo3lGSTZ7h",
+    "C-94GuHyo7Z"
   ];
 
   return (

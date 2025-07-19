@@ -310,10 +310,10 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {Array.isArray(filteredProducts) && filteredProducts.length > 0 ? (
               filteredProducts.map((product) => (
-                <ProductCard
+              <ProductCard
                   key={product._id}
-                  product={product}
-                />
+                product={product}
+              />
               ))
             ) : (
               <div className="col-span-full text-center text-gray-500">No products available.</div>
