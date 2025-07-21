@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 const Footer = () => {
   return (
     <footer className="bg-gray-900 dark:bg-black text-white py-12">
@@ -27,10 +29,10 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              <li><a href="#" className="text-gray-400 hover:text-white transition">About Us</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition">Products</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition">Categories</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition">Contact</a></li>
+              <li><Link to="/about" className="text-gray-400 hover:text-white transition">About Us</Link></li>
+              <li><Link to="/products" className="text-gray-400 hover:text-white transition">Products</Link></li>
+              <li><Link to="/products" className="text-gray-400 hover:text-white transition">Categories</Link></li>
+              <li><Link to="/about#contact" className="text-gray-400 hover:text-white transition">Contact</Link></li>
             </ul>
           </div>
           <div>
@@ -52,7 +54,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-          <p>&copy; 2024 Urban edge interior. All rights reserved.</p>
+          <p>&copy;    Urban edge interior. All rights reserved.</p>
         </div>
       </div>
     </footer>
