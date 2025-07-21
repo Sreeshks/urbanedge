@@ -40,3 +40,10 @@
     scroll-snap-align: center;
   }
 }
+
+/* White glare (glow) effect for blue buttons on hover */
+@layer utilities {
+  .glare-hover:hover {
+    box-shadow: 0 0 16px 4px rgba(255,255,255,0.5), 0 2px 8px 0 rgba(0,0,0,0.08);
+  }
+}

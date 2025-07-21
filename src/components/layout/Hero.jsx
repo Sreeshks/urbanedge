@@ -93,13 +93,13 @@ const Hero = () => {
             <div className="flex flex-col sm:flex-row gap-4 w-full max-w-xs sm:max-w-none mx-auto md:mx-0 md:justify-start">
               <button 
                 onClick={handleEnquireClick}
-                className="bg-gradient-to-r from-blue-500 to-blue-700 text-white px-8 py-3 md:py-4 rounded-full hover:from-blue-600 hover:to-blue-800 transition transform hover:scale-105 font-semibold shadow-lg text-base md:text-lg"
+                className="bg-gradient-to-r from-blue-500 to-blue-700 text-white px-8 py-3 md:py-4 rounded-full hover:from-blue-600 hover:to-blue-800 glare-hover transition transform hover:scale-105 font-semibold shadow-lg text-base md:text-lg"
               >
                 Enquire
               </button>
               <button 
                 onClick={handleViewCategoriesClick}
-                className="border-2 border-white text-white px-8 py-3 md:py-4 rounded-full hover:bg-white hover:text-gray-900 transition font-semibold text-base md:text-lg"
+                className="bg-gradient-to-r from-blue-500 to-blue-700 text-white px-8 py-3 md:py-4 rounded-full hover:from-blue-600 hover:to-blue-800 glare-hover transition font-semibold text-base md:text-lg"
               >
                 View Categories
               </button>

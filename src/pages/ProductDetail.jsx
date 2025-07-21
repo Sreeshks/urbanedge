@@ -241,7 +241,7 @@ const ProductDetail = () => {
             {/* Action Buttons */}
             <div className="space-y-4 pt-4">
               <button 
-                className="w-full bg-gradient-to-r from-blue-500 to-blue-700 text-white py-4 px-6 rounded-lg hover:from-blue-600 hover:to-blue-800 transition font-semibold text-lg shadow-lg"
+                className="w-full bg-gradient-to-r from-blue-500 to-blue-700 text-white py-4 px-6 rounded-lg hover:from-blue-600 hover:to-blue-800 glare-hover transition font-semibold text-lg shadow-lg"
                 onClick={() => setIsEnquiryOpen(true)}
               >
                 Enquire About This Product
