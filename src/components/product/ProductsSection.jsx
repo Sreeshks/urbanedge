@@ -45,7 +45,7 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
               onClick={() => onCategoryChange('all')}
               className={`text-left px-3 py-2 rounded-lg font-medium transition-all ${
                 activeCategory === 'all'
-                  ? 'bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg'
+                  ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg'
                   : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
               }`}
             >
@@ -57,7 +57,7 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
                 onClick={() => onCategoryChange(category._id)}
                 className={`text-left px-3 py-2 rounded-lg font-medium transition-all ${
                   activeCategory === category._id
-                    ? 'bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg'
+                    ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg'
                     : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
                 }`}
               >
@@ -95,7 +95,7 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
               onClick={() => setSort('price-asc')}
               className={`text-left px-3 py-2 rounded-lg font-medium transition-all ${
                 sort === 'price-asc'
-                  ? 'bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg'
+                  ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg'
                   : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
               }`}
             >
@@ -105,7 +105,7 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
               onClick={() => setSort('price-desc')}
               className={`text-left px-3 py-2 rounded-lg font-medium transition-all ${
                 sort === 'price-desc'
-                  ? 'bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg'
+                  ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg'
                   : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
               }`}
             >
@@ -115,7 +115,7 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
               onClick={() => setSort('default')}
               className={`text-left px-3 py-2 rounded-lg font-medium transition-all ${
                 sort === 'default'
-                  ? 'bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg'
+                  ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg'
                   : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
               }`}
             >
@@ -149,7 +149,7 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
                       onClick={() => onCategoryChange('all')}
                       className={`px-4 py-2 rounded-full font-medium transition-all text-sm ${
                         activeCategory === 'all'
-                          ? 'bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg'
+                          ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg'
                           : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
                       }`}
                     >
@@ -161,7 +161,7 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
                         onClick={() => onCategoryChange(category._id)}
                         className={`px-3 py-2 rounded-lg font-medium transition-all ${
                           activeCategory === category._id
-                            ? 'bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg'
+                            ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg'
                             : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
                         }`}
                       >
@@ -201,7 +201,7 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
                   onClick={() => setSort('price-asc')}
                   className={`text-left px-3 py-2 rounded-lg font-medium transition-all ${
                     sort === 'price-asc'
-                      ? 'bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg'
+                      ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg'
                       : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
                   }`}
                 >
@@ -211,7 +211,7 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
                   onClick={() => setSort('price-desc')}
                   className={`text-left px-3 py-2 rounded-lg font-medium transition-all ${
                     sort === 'price-desc'
-                      ? 'bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg'
+                      ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg'
                       : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
                   }`}
                 >
@@ -221,7 +221,7 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
                   onClick={() => setSort('default')}
                   className={`text-left px-3 py-2 rounded-lg font-medium transition-all ${
                     sort === 'default'
-                      ? 'bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg'
+                      ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg'
                       : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
                   }`}
                 >
@@ -264,7 +264,7 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
                     onClick={() => onCategoryChange('all')}
                     className={`px-4 py-2 rounded-full font-medium transition-all text-sm ${
                       activeCategory === 'all'
-                        ? 'bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg'
+                        ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg'
                         : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
                     }`}
                   >
@@ -276,7 +276,7 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
                       onClick={() => onCategoryChange(category._id)}
                       className={`px-4 py-2 rounded-full font-medium transition-all text-sm ${
                         activeCategory === category._id
-                          ? 'bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg'
+                          ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg'
                           : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
                       }`}
                     >

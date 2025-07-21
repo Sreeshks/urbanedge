@@ -84,7 +84,7 @@ const Hero = () => {
           <div className="flex flex-col items-center md:items-start md:justify-center h-full w-full md:w-2/3 md:max-w-2xl text-center md:text-left pt-24 md:pt-0 md:pl-16">
             <h1 className="text-3xl xs:text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 md:mb-8 leading-tight drop-shadow-lg">
               Urban Edge<br className="hidden xs:inline" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400">Interior Designs</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-blue-700">Interior Designs</span>
             </h1>
             <p className="text-base xs:text-lg md:text-xl text-gray-200 mb-8 md:mb-10 leading-relaxed max-w-md md:max-w-xl drop-shadow-md">
               Transform your space with modern, sophisticated, and functional interior solutions.<br className="hidden xs:inline" />
@@ -93,7 +93,7 @@ const Hero = () => {
             <div className="flex flex-col sm:flex-row gap-4 w-full max-w-xs sm:max-w-none mx-auto md:mx-0 md:justify-start">
               <button 
                 onClick={handleEnquireClick}
-                className="bg-gradient-to-r from-red-500 to-orange-500 text-white px-8 py-3 md:py-4 rounded-full hover:from-red-600 hover:to-orange-600 transition transform hover:scale-105 font-semibold shadow-lg text-base md:text-lg"
+                className="bg-gradient-to-r from-blue-500 to-blue-700 text-white px-8 py-3 md:py-4 rounded-full hover:from-blue-600 hover:to-blue-800 transition transform hover:scale-105 font-semibold shadow-lg text-base md:text-lg"
               >
                 Enquire
               </button>

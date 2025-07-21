@@ -134,12 +134,12 @@ const ProductDetail = () => {
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
           {/* Image Gallery */}
           <div className="space-y-4">
-            {/* Main Image */}
-            <div className="relative">
+            {/* Main Image - Natural Size, Centered */}
+            <div className="relative w-full h-96 md:h-[500px] flex items-center justify-center bg-gray-100 dark:bg-gray-800 rounded-lg shadow-lg">
               <img
                 src={allImages[selectedImageIndex] || 'https://via.placeholder.com/600x600?text=No+Image'}
                 alt={`${product.name} - Image ${selectedImageIndex + 1}`}
-                className="w-full h-96 md:h-[500px] object-cover rounded-lg shadow-lg"
+                className="object-contain max-w-full max-h-full"
               />
               {product.badge && (
                 <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
@@ -241,7 +241,7 @@ const ProductDetail = () => {
             {/* Action Buttons */}
             <div className="space-y-4 pt-4">
               <button 
-                className="w-full bg-gradient-to-r from-red-500 to-orange-500 text-white py-4 px-6 rounded-lg hover:from-red-600 hover:to-orange-600 transition font-semibold text-lg shadow-lg"
+                className="w-full bg-gradient-to-r from-blue-500 to-blue-700 text-white py-4 px-6 rounded-lg hover:from-blue-600 hover:to-blue-800 transition font-semibold text-lg shadow-lg"
                 onClick={() => setIsEnquiryOpen(true)}
               >
                 Enquire About This Product

@@ -236,8 +236,8 @@ const Navbar = () => {
               to="/"
               className={`flex items-center space-x-1 px-2 py-1 rounded-lg font-medium transition-colors ${
                 isActive('/')
-                  ? 'text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-900/20'
-                  : 'text-gray-600 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-800'
+                  ? 'text-blue-500 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20'
+                  : 'text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800'
               }`}
             >
               {navLinks[0].icon}
@@ -248,8 +248,8 @@ const Navbar = () => {
               to="/products"
               className={`flex items-center space-x-1 px-2 py-1 rounded-lg font-medium transition-colors ${
                 isActive('/products')
-                  ? 'text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-900/20'
-                  : 'text-gray-600 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-800'
+                  ? 'text-blue-500 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20'
+                  : 'text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800'
               }`}
             >
               {navLinks[1].icon}
@@ -261,8 +261,8 @@ const Navbar = () => {
                 onClick={() => setIsCategoryDropdownOpen((v) => !v)}
                 className={`flex items-center space-x-1 px-2 py-1 rounded-lg font-medium transition-colors focus:outline-none ${
                   isActive('/categories')
-                    ? 'text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-900/20'
-                    : 'text-gray-600 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-800'
+                    ? 'text-blue-500 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20'
+                    : 'text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800'
                 }`}
               >
                 {navLinks[2].icon}
@@ -289,8 +289,8 @@ const Navbar = () => {
               to="/about"
               className={`flex items-center space-x-1 px-2 py-1 rounded-lg font-medium transition-colors ${
                 isActive('/about')
-                  ? 'text-red-500 dark:text-red-400 bg-red-50 dark:bg-red-900/20'
-                  : 'text-gray-600 dark:text-gray-300 hover:text-red-500 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-800'
+                  ? 'text-blue-500 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20'
+                  : 'text-gray-600 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800'
               }`}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
@@ -298,7 +298,7 @@ const Navbar = () => {
             </Link>
             <button
               onClick={() => setIsEnquiryModalOpen(true)}
-              className="ml-2 bg-gradient-to-r from-red-500 to-orange-500 text-white px-4 py-2 rounded-lg hover:from-red-600 hover:to-orange-600 transition font-semibold text-sm"
+              className="ml-2 bg-gradient-to-r from-blue-500 to-blue-700 text-white px-4 py-2 rounded-lg hover:from-blue-600 hover:to-blue-800 transition font-semibold text-sm"
             >
               Enquire Now
             </button>
@@ -422,7 +422,7 @@ const Navbar = () => {
                     onClick={closeMobileMenu}
                     className={`flex items-center space-x-3 px-3 py-2 rounded-lg text-base font-medium transition-colors ${
                       isActive('/')
-                        ? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400' 
+                        ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400' 
                         : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800'
                     }`}
                   >
@@ -434,7 +434,7 @@ const Navbar = () => {
                     onClick={closeMobileMenu}
                     className={`flex items-center space-x-3 px-3 py-2 rounded-lg text-base font-medium transition-colors ${
                       isActive('/products')
-                        ? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400' 
+                        ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400' 
                         : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800'
                     }`}
                   >
@@ -465,7 +465,7 @@ const Navbar = () => {
                     onClick={closeMobileMenu}
                     className={`flex items-center space-x-3 px-3 py-2 rounded-lg text-base font-medium transition-colors ${
                       isActive('/about')
-                        ? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400' 
+                        ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400' 
                         : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800'
                     }`}
                   >
@@ -480,7 +480,7 @@ const Navbar = () => {
                     setIsEnquiryModalOpen(true)
                     closeMobileMenu()
                   }}
-                  className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-red-500 to-orange-500 text-white px-4 py-3 rounded-lg hover:from-red-600 hover:to-orange-600 transition font-semibold text-base shadow-md"
+                  className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-blue-500 to-blue-700 text-white px-4 py-3 rounded-lg hover:from-blue-600 hover:to-blue-800 transition font-semibold text-base shadow-md"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
