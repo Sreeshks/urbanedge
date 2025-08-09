@@ -1,5 +1,5 @@
 // API Configuration
-export const API_BASE_URL = 'https://asiantradersbackend-production-a429.up.railway.app'
+export const API_BASE_URL = 'https://asiantradersbackend-production-7be7.up.railway.app'
 
 // API Endpoints
 export const API_ENDPOINTS = {
