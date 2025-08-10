@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { useState } from 'react'
 import './index.css'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
@@ -12,9 +13,15 @@ import ScrollToTop from './components/ui/ScrollToTop'
 import Loader from './components/ui/Loader'
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true)
+
+  const handleLoadingComplete = () => {
+    setIsLoading(false)
+  }
+
   return (
     <>
-      <Loader />
+      {isLoading && <Loader onLoadingComplete={handleLoadingComplete} />}
       <Router>
         <ScrollToTop />
         <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">

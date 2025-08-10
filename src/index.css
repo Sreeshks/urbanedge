@@ -48,30 +48,49 @@
   }
 }
 
-/* Custom animations for loader */
-@keyframes blob {
-  0% {
-    transform: translate(0px, 0px) scale(1);
+/* Custom loader animations */
+@keyframes logoGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
   }
-  33% {
-    transform: translate(30px, -50px) scale(1.1);
-  }
-  66% {
-    transform: translate(-20px, 20px) scale(0.9);
-  }
-  100% {
-    transform: translate(0px, 0px) scale(1);
+  50% {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.6), 0 0 40px rgba(59, 130, 246, 0.3);
   }
 }
 
-.animate-blob {
-  animation: blob 7s infinite;
+@keyframes textSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.animation-delay-2000 {
-  animation-delay: 2s;
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-.animation-delay-4000 {
-  animation-delay: 4s;
+/* Loader specific utilities */
+@layer utilities {
+  .logo-glow {
+    animation: logoGlow 2s ease-in-out infinite;
+  }
+  
+  .text-slide-up {
+    animation: textSlideUp 0.8s ease-out forwards;
+  }
+  
+  .fade-in-scale {
+    animation: fadeInScale 1s ease-out forwards;
+  }
 }

@@ -1,71 +1,74 @@
 import { useState, useEffect } from 'react'
 
-const Loader = () => {
+const Loader = ({ onLoadingComplete }) => {
   const [isVisible, setIsVisible] = useState(true)
-  const [progress, setProgress] = useState(0)
+  const [isAnimating, setIsAnimating] = useState(false)
 
   useEffect(() => {
-    // Animate progress bar
-    const progressInterval = setInterval(() => {
-      setProgress(prev => {
-        if (prev >= 100) {
-          clearInterval(progressInterval)
-          return 100
-        }
-        return prev + 2
-      })
-    }, 40)
-
-    // Hide loader after progress completes
+    // Start animation after a short delay
     const timer = setTimeout(() => {
+      setIsAnimating(true)
+    }, 500)
+
+    // Hide loader after animation completes
+    const hideTimer = setTimeout(() => {
       setIsVisible(false)
-    }, 4000)
+      onLoadingComplete?.()
+    }, 3000)
 
     return () => {
-      clearInterval(progressInterval)
-      clearTimeout(timer)
+      clearTimeout(timer)   
+      clearTimeout(hideTimer)
     }
-  }, [])
+  }, [onLoadingComplete])
 
   if (!isVisible) return null
 
   return (
-    <div className="fixed inset-0 z-50 bg-gradient-to-br from-blue-50 via-white to-blue-100 dark:from-gray-900 dark:via-gray-800 dark:to-blue-900">
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200 dark:bg-blue-800 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-200 dark:bg-purple-800 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
-        <div className="absolute top-40 left-40 w-80 h-80 bg-pink-200 dark:bg-pink-800 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
-      </div>
-
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen">
-        {/* Main logo container */}
-        <div className="relative mb-8">
-          {/* Outer glow ring */}
-          <div className="absolute inset-0 w-40 h-40 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full blur-xl opacity-30 animate-pulse"></div>
-          
-          {/* Logo with border */}
-          <div className="relative w-32 h-32 rounded-full overflow-hidden border-4 border-white dark:border-gray-700 shadow-2xl">
-            <img 
-              src="/logo/logo.jpeg" 
-              alt="SS Interior Logo" 
-              className="w-full h-full object-cover"
-            />
-          </div>
-          
-          {/* Rotating border */}
-          <div className="absolute inset-0 w-32 h-32 rounded-full border-4 border-transparent border-t-blue-500 border-r-purple-500 animate-spin"></div>
-          
-          {/* Inner pulse ring */}
-          <div className="absolute inset-2 w-28 h-28 rounded-full border-2 border-blue-300 dark:border-blue-400 animate-ping"></div>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-white via-blue-50 to-white dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 transition-opacity duration-1000">
+      <div className="text-center">
+        {/* Logo with enhanced animation */}
+        <div className={`mb-8 transition-all duration-1000 ease-out ${
+          isAnimating ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
+        }`}>
+          <img
+            src="/logo/logo.jpeg"
+            alt="SS Interior Logo"
+            className={`w-32 h-32 md:w-40 md:h-40 rounded-full shadow-2xl mx-auto border-4 border-blue-100 dark:border-gray-700 ${
+              isAnimating ? 'logo-glow' : ''
+            }`}
+          />
         </div>
-
-       
-
-        {/* Loading dots */}
-      
-
-       
+        
+        {/* Company name with enhanced animation */}
+        <h1 className={`text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mb-3 transition-all duration-1000 delay-300 ${
+          isAnimating ? 'opacity-100 translate-y-0 text-slide-up' : 'opacity-0 translate-y-4'
+        }`}>
+         Urban Edge Interiors
+        </h1>
+        
+        {/* Tagline with enhanced animation */}
+        <p className={`text-gray-600 dark:text-gray-300 text-lg font-medium transition-all duration-1000 delay-500 ${
+          isAnimating ? 'opacity-100 translate-y-0 text-slide-up' : 'opacity-0 translate-y-4'
+        }`}>
+          Transforming Spaces, Creating Dreams
+        </p>
+        
+        {/* Enhanced loading dots */}
+        <div className={`flex justify-center space-x-3 mt-8 transition-all duration-1000 delay-700 ${
+          isAnimating ? 'opacity-100' : 'opacity-0'
+        }`}>
+          <div className="w-3 h-3 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full animate-bounce shadow-lg"></div>
+          <div className="w-3 h-3 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full animate-bounce shadow-lg" style={{ animationDelay: '0.1s' }}></div>
+          <div className="w-3 h-3 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full animate-bounce shadow-lg" style={{ animationDelay: '0.2s' }}></div>
+        </div>
+        
+        {/* Progress bar */}
+        <div className={`w-48 h-1 bg-gray-200 dark:bg-gray-700 rounded-full mt-6 mx-auto overflow-hidden transition-all duration-1000 delay-1000 ${
+          isAnimating ? 'opacity-100' : 'opacity-0'
+        }`}>
+          <div className="h-full bg-gradient-to-r from-blue-500 to-blue-600 rounded-full animate-pulse"></div>
+        </div>
       </div>
     </div>
   )
