@@ -49,7 +49,7 @@ const Footer = () => {
             <ul className="space-y-2 text-gray-400">
               <li>Urban edge interior Aluva</li>
               <li>contact@urabanedgeinterior.com</li>
-              <li>+918078037871</li>
+              <li>+918848907254</li>
             </ul>
           </div>
         </div>
