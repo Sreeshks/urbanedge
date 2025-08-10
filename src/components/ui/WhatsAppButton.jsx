@@ -1,8 +1,8 @@
 import React from 'react';
 
-const   WHATSAPP_NUMBER = '+918078037871'; // Replace with your WhatsApp number (e.g., 1234567890)
+const   WHATSAPP_NUMBER = '+918848907254'; // Replace with your WhatsApp number (e.g., 1234567890)
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}`;
-const PHONE_NUMBER = '+918078037871';
+const PHONE_NUMBER = '+918848907254';
 
 const WhatsAppButton = () => (
   <div className="fixed bottom-6 right-6 z-50 flex flex-col items-center space-y-2">

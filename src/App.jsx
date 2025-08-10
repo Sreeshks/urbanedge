@@ -9,10 +9,12 @@ import ProductDetail from './pages/ProductDetail'
 import SearchResults from './pages/SearchResults'
 import WhatsAppButton from './components/ui/WhatsAppButton'
 import ScrollToTop from './components/ui/ScrollToTop'
+import Loader from './components/ui/Loader'
 
 function App() {
   return (
     <>
+      <Loader />
       <Router>
         <ScrollToTop />
         <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
