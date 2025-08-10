@@ -44,7 +44,7 @@ const Loader = ({ onLoadingComplete }) => {
         <h1 className={`text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mb-3 transition-all duration-1000 delay-300 ${
           isAnimating ? 'opacity-100 translate-y-0 text-slide-up' : 'opacity-0 translate-y-4'
         }`}>
-         Urban Edge Interiors
+         Urban Edge Interior
         </h1>
         
         {/* Tagline with enhanced animation */}
