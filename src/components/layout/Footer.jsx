@@ -48,7 +48,7 @@ const Footer = () => {
             <h4 className="text-lg font-semibold mb-4">Contact Info</h4>
             <ul className="space-y-2 text-gray-400">
               <li>Urban edge interior Aluva</li>
-              <li>contact@urabanedgeinterior.com</li>
+              <li>uurbanedgeinterior@gmail.com</li>
               <li>+918848907254</li>
             </ul>
           </div>
