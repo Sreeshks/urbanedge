@@ -1,5 +1,5 @@
 // API Configuration
-export const API_BASE_URL = 'https://asian-traders-backend-live.onrender.com'
+export const API_BASE_URL = 'https://asian-traders-backend-gb60.onrender.com'
 
 // API Endpoints
 export const API_ENDPOINTS = {
