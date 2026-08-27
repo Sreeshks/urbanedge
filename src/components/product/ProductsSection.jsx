@@ -1,10 +1,9 @@
+import { useState } from 'react'
 import ProductCard from './ProductCard'
 import MobileProductScroll from './MobileProductScroll'
-import { useState } from 'react'
 
 const ProductsSection = ({ products, categories, activeCategory, onCategoryChange }) => {
   const [sort, setSort] = useState('default')
-  const [showMobileFilter, setShowMobileFilter] = useState(false)
   const [minPrice, setMinPrice] = useState('')
   const [maxPrice, setMaxPrice] = useState('')
   const [search, setSearch] = useState('')
@@ -13,16 +12,23 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
   // Filter and sort products
   let filteredProducts = [...products]
   if (minPrice !== '') {
-    filteredProducts = filteredProducts.filter(p => (p.offerprice || p.price) >= Number(minPrice))
+    filteredProducts = filteredProducts.filter((p) => (p.offerprice || p.price) >= Number(minPrice))
   }
   if (maxPrice !== '') {
-    filteredProducts = filteredProducts.filter(p => (p.offerprice || p.price) <= Number(maxPrice))
+    filteredProducts = filteredProducts.filter((p) => (p.offerprice || p.price) <= Number(maxPrice))
   }
   if (activeCategory !== 'all') {
-    filteredProducts = filteredProducts.filter(product => product.categoryid && product.categoryid._id === activeCategory)
+    filteredProducts = filteredProducts.filter(
+      (product) => {
+        const catId = typeof product.categoryid === 'object' ? product.categoryid?._id : product.categoryid
+        return catId === activeCategory
+      }
+    )
   }
   if (search.trim() !== '') {
-    filteredProducts = filteredProducts.filter(product => product.name.toLowerCase().includes(search.trim().toLowerCase()))
+    filteredProducts = filteredProducts.filter((product) =>
+      product.name.toLowerCase().includes(search.trim().toLowerCase())
+    )
   }
   if (sort === 'price-asc') {
     filteredProducts.sort((a, b) => (a.offerprice || a.price) - (b.offerprice || b.price))
@@ -30,299 +36,266 @@ const ProductsSection = ({ products, categories, activeCategory, onCategoryChang
     filteredProducts.sort((a, b) => (b.offerprice || b.price) - (a.offerprice || a.price))
   }
 
-  // Get current category name for mobile scroll
-  const currentCategory = categories?.find(cat => cat._id === activeCategory)
-  const categoryName = currentCategory?.name || 'All'
+  const currentCategory = categories?.find((cat) => cat._id === activeCategory)
+  const categoryName = currentCategory?.name || 'All Collections'
 
   return (
-    <div className="flex flex-col md:flex-row md:items-start gap-6">
-      {/* Sidebar filter (desktop) */}
-      <aside className="hidden md:block w-64 bg-white dark:bg-gray-900 rounded-xl shadow p-4 sticky top-28 h-fit">
-        <div className="mb-6">
-          <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Category</h3>
-          <div className="flex flex-col gap-2">
-            <button
-              onClick={() => onCategoryChange('all')}
-              className={`text-left px-3 py-2 rounded-lg font-medium transition-all ${
-                activeCategory === 'all'
-                  ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg glare-hover'
-                  : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-              }`}
-            >
-              All
-            </button>
-            {categories && categories.length > 0 && categories.filter(c => c._id !== 'all').map((category) => (
-              <button
-                key={category._id}
-                onClick={() => onCategoryChange(category._id)}
-                className={`text-left px-3 py-2 rounded-lg font-medium transition-all ${
-                  activeCategory === category._id
-                    ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg glare-hover'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-                }`}
-              >
-                {category.name}
-              </button>
-            ))}
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+      {/* Category Pills Header (Desktop & Mobile) */}
+      <div className="mb-8 space-y-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">
+              Curated Furniture & Decor
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              {activeCategory === 'all' ? 'All Collections' : categoryName}
+            </h2>
           </div>
-        </div>
-        <div className="mb-6">
-          <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Price Range</h3>
-          <div className="flex gap-2 items-center">
-            <input
-              type="number"
-              min="0"
-              value={minPrice}
-              onChange={e => setMinPrice(e.target.value)}
-              placeholder="Min"
-              className="w-20 px-2 py-1 rounded border border-gray-300 dark:bg-gray-800 dark:border-gray-700 text-sm"
-            />
-            <span className="text-gray-500">-</span>
-            <input
-              type="number"
-              min="0"
-              value={maxPrice}
-              onChange={e => setMaxPrice(e.target.value)}
-              placeholder="Max"
-              className="w-20 px-2 py-1 rounded border border-gray-300 dark:bg-gray-800 dark:border-gray-700 text-sm"
-            />
-          </div>
-        </div>
-        <div>
-          <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Sort by Price</h3>
-          <div className="flex flex-col gap-2">
-            <button
-              onClick={() => setSort('price-asc')}
-              className={`text-left px-3 py-2 rounded-lg font-medium transition-all ${
-                sort === 'price-asc'
-                  ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg glare-hover'
-                  : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-              }`}
-            >
-              Price: Low to High
-            </button>
-            <button
-              onClick={() => setSort('price-desc')}
-              className={`text-left px-3 py-2 rounded-lg font-medium transition-all ${
-                sort === 'price-desc'
-                  ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg glare-hover'
-                  : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-              }`}
-            >
-              Price: High to Low
-            </button>
-            <button
-              onClick={() => setSort('default')}
-              className={`text-left px-3 py-2 rounded-lg font-medium transition-all ${
-                sort === 'default'
-                  ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg glare-hover'
-                  : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-              }`}
-            >
-              Default
-            </button>
-          </div>
-        </div>
-      </aside>
 
-      {/* Mobile filter panel (collapsible) */}
-      <div className="md:hidden mb-4">
-        {/* Only the filter icon next to heading triggers this panel, so no icon here */}
-        {mobileFilterOpen && (
-          <div className="mt-4 bg-white dark:bg-gray-900 rounded-xl shadow p-4 relative">
-            {/* Close button at top right */}
-            <button
-              onClick={() => setMobileFilterOpen(false)}
-              className="absolute top-2 right-2 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none"
-              aria-label="Close Filters"
-            >
-              <svg className="w-5 h-5 text-gray-700 dark:text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          {/* Quick Search & Sort Bar */}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="relative">
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Filter by name..."
+                className="pl-9 pr-8 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 w-44 sm:w-56 shadow-sm"
+              />
+              <svg className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
+              {search && (
+                <button
+                  onClick={() => setSearch('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+              className="px-3.5 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm cursor-pointer"
+            >
+              <option value="default">Featured Sorting</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+
+            <button
+              onClick={() => setMobileFilterOpen(!mobileFilterOpen)}
+              className="md:hidden px-3.5 py-2 bg-blue-600 text-white rounded-2xl text-xs font-bold flex items-center gap-1.5 shadow-md"
+            >
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+              </svg>
+              <span>Filters</span>
             </button>
-            <div className="mb-4">
-              <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Category</h3>
-              <div className="flex flex-wrap gap-2">
-                {categories && categories.length > 0 && (
-                  <div className="flex flex-wrap justify-center gap-2 mt-2">
-                    <button
-                      onClick={() => onCategoryChange('all')}
-                      className={`px-4 py-2 rounded-full font-medium transition-all text-sm ${
-                        activeCategory === 'all'
-                          ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg glare-hover'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-                      }`}
-                    >
-                      All
-                    </button>
-                    {categories.filter(c => c._id !== 'all').map((category) => (
-                      <button
-                        key={category._id}
-                        onClick={() => onCategoryChange(category._id)}
-                        className={`px-3 py-2 rounded-lg font-medium transition-all ${
-                          activeCategory === category._id
-                            ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg glare-hover'
-                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+          </div>
+        </div>
+
+        {/* Category Horizontal Scroll Pills */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none pt-2">
+          <button
+            onClick={() => onCategoryChange('all')}
+            className={`px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+              activeCategory === 'all'
+                ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20 scale-102'
+                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-300'
+            }`}
+          >
+            All Collections ({products?.length || 0})
+          </button>
+
+          {categories &&
+            categories
+              .filter((c) => c._id !== 'all')
+              .map((category) => {
+                const count = products.filter((p) => {
+                  const catId = typeof p.categoryid === 'object' ? p.categoryid?._id : p.categoryid
+                  return catId === category._id
+                }).length
+                const isActive = activeCategory === category._id
+
+                return (
+                  <button
+                    key={category._id}
+                    onClick={() => onCategoryChange(category._id)}
+                    className={`px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
+                      isActive
+                        ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20 scale-102'
+                        : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-300'
+                    }`}
+                  >
+                    <span>{category.name}</span>
+                    {count > 0 && (
+                      <span
+                        className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                          isActive ? 'bg-white/25 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300'
                         }`}
                       >
-                        {category.name}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-            <div className="mb-4">
-              <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Price Range</h3>
-              <div className="flex gap-2 items-center">
+                        {count}
+                      </span>
+                    )}
+                  </button>
+                )
+              })}
+        </div>
+      </div>
+
+      {/* Main Grid Layout with Filter Sidebar */}
+      <div className="flex flex-col md:flex-row items-start gap-8">
+        {/* Desktop Sidebar Filter Card */}
+        <aside className="hidden md:block w-72 bg-white dark:bg-slate-800/90 rounded-3xl p-6 border border-slate-200/70 dark:border-slate-700/60 shadow-sm sticky top-28 space-y-6 flex-shrink-0">
+          <div>
+            <h3 className="text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wider mb-3">
+              Price Range
+            </h3>
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label className="text-[10px] font-bold text-slate-400 block mb-1">Min (₹)</label>
                 <input
                   type="number"
                   min="0"
                   value={minPrice}
-                  onChange={e => setMinPrice(e.target.value)}
-                  placeholder="Min"
-                  className="w-20 px-2 py-1 rounded border border-gray-300 dark:bg-gray-800 dark:border-gray-700 text-sm"
+                  onChange={(e) => setMinPrice(e.target.value)}
+                  placeholder="0"
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-800 dark:text-white outline-none focus:border-blue-500"
                 />
-                <span className="text-gray-500">-</span>
+              </div>
+              <div>
+                <label className="text-[10px] font-bold text-slate-400 block mb-1">Max (₹)</label>
                 <input
                   type="number"
                   min="0"
                   value={maxPrice}
-                  onChange={e => setMaxPrice(e.target.value)}
-                  placeholder="Max"
-                  className="w-20 px-2 py-1 rounded border border-gray-300 dark:bg-gray-800 dark:border-gray-700 text-sm"
+                  onChange={(e) => setMaxPrice(e.target.value)}
+                  placeholder="100000"
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold text-slate-800 dark:text-white outline-none focus:border-blue-500"
                 />
               </div>
             </div>
-            <div>
-              <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Sort by Price</h3>
-              <div className="flex flex-col gap-2">
+
+            {(minPrice || maxPrice) && (
+              <button
+                onClick={() => {
+                  setMinPrice('')
+                  setMaxPrice('')
+                }}
+                className="mt-2 text-xs font-bold text-rose-600 hover:underline"
+              >
+                Reset Price Filter
+              </button>
+            )}
+          </div>
+
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-700/60">
+            <h3 className="text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wider mb-3">
+              Quick Filter
+            </h3>
+            <div className="space-y-1.5">
+              {[
+                { label: 'Under ₹15,000', max: 15000 },
+                { label: '₹15,000 - ₹35,000', min: 15000, max: 35000 },
+                { label: 'Above ₹35,000', min: 35000 },
+              ].map((range, idx) => (
                 <button
-                  onClick={() => setSort('price-asc')}
-                  className={`text-left px-3 py-2 rounded-lg font-medium transition-all ${
-                    sort === 'price-asc'
-                      ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg glare-hover'
-                      : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-                  }`}
+                  key={idx}
+                  onClick={() => {
+                    setMinPrice(range.min ? range.min.toString() : '')
+                    setMaxPrice(range.max ? range.max.toString() : '')
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-700/50 hover:text-blue-600 transition"
                 >
-                  Price: Low to High
+                  {range.label}
                 </button>
+              ))}
+            </div>
+          </div>
+        </aside>
+
+        {/* Mobile Filter Modal */}
+        {mobileFilterOpen && (
+          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end md:hidden animate-fadeIn">
+            <div className="bg-white dark:bg-slate-900 w-full rounded-t-3xl p-6 space-y-5 animate-slideUp">
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                <h3 className="font-extrabold text-base text-slate-900 dark:text-white">Filter Catalog</h3>
                 <button
-                  onClick={() => setSort('price-desc')}
-                  className={`text-left px-3 py-2 rounded-lg font-medium transition-all ${
-                    sort === 'price-desc'
-                      ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg glare-hover'
-                      : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-                  }`}
+                  onClick={() => setMobileFilterOpen(false)}
+                  className="p-1 text-slate-400 hover:text-slate-600"
                 >
-                  Price: High to Low
-                </button>
-                <button
-                  onClick={() => setSort('default')}
-                  className={`text-left px-3 py-2 rounded-lg font-medium transition-all ${
-                    sort === 'default'
-                      ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg glare-hover'
-                      : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-                  }`}
-                >
-                  Default
+                  ✕
                 </button>
               </div>
+
+              <div>
+                <label className="text-xs font-bold text-slate-500 block mb-2">Price Range (₹)</label>
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="number"
+                    value={minPrice}
+                    onChange={(e) => setMinPrice(e.target.value)}
+                    placeholder="Min ₹"
+                    className="px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs"
+                  />
+                  <input
+                    type="number"
+                    value={maxPrice}
+                    onChange={(e) => setMaxPrice(e.target.value)}
+                    placeholder="Max ₹"
+                    className="px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs"
+                  />
+                </div>
+              </div>
+
+              <button
+                onClick={() => setMobileFilterOpen(false)}
+                className="w-full py-3 bg-blue-600 text-white font-bold text-xs rounded-xl shadow"
+              >
+                Apply Filters ({filteredProducts.length} Results)
+              </button>
             </div>
           </div>
         )}
-      </div>
 
-      {/* Products Grid */}
-      <section className="flex-1 pt-0 md:pt-8 bg-gray-50 dark:bg-gray-800">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-4">
-            {/* Mobile: Filter icon to the left of heading */}
-            <div className="flex items-center gap-2 w-full sm:w-auto">
+        {/* Product Cards Grid */}
+        <div className="flex-1 w-full">
+          {filteredProducts.length === 0 ? (
+            <div className="bg-white dark:bg-slate-800 rounded-3xl p-12 text-center border border-slate-200/70 dark:border-slate-700/60 shadow-sm">
+              <div className="w-16 h-16 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+                🛋️
+              </div>
+              <h3 className="text-lg font-bold text-slate-800 dark:text-white">No products found</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
+                No items match your selected filters. Try choosing another category or clearing the search query.
+              </p>
               <button
-                type="button"
-                onClick={() => setMobileFilterOpen(v => !v)}
-                className="md:hidden p-0 m-0 focus:outline-none"
-                aria-label="Show Filters"
+                onClick={() => {
+                  onCategoryChange('all')
+                  setSearch('')
+                  setMinPrice('')
+                  setMaxPrice('')
+                }}
+                className="mt-5 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow transition"
               >
-                <svg className="w-6 h-6 text-black dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16" />
-                  <circle cx="8" cy="6" r="2" fill="currentColor" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 12h10" />
-                  <circle cx="16" cy="12" r="2" fill="currentColor" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18h12" />
-                  <circle cx="12" cy="18" r="2" fill="currentColor" />
-                </svg>
+                Reset All Filters
               </button>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white flex-1">All Products</h2>
             </div>
-            {/* Mobile: Category filter below heading */}
-            <div className="block md:hidden mb-4">
-              {categories && categories.length > 0 && (
-                <div className="flex flex-wrap justify-center gap-2 mt-2">
-                  <button
-                    onClick={() => onCategoryChange('all')}
-                    className={`px-4 py-2 rounded-full font-medium transition-all text-sm ${
-                      activeCategory === 'all'
-                        ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg glare-hover'
-                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-                    }`}
-                  >
-                    All
-                  </button>
-                  {categories.filter(c => c._id !== 'all').map((category) => (
-                    <button
-                      key={category._id}
-                      onClick={() => onCategoryChange(category._id)}
-                      className={`px-4 py-2 rounded-full font-medium transition-all text-sm ${
-                        activeCategory === category._id
-                          ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg glare-hover'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-                      }`}
-                    >
-                      {category.name}
-                    </button>
-                  ))}
-                </div>
-              )}
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredProducts.map((product) => (
+                <ProductCard key={product._id} product={product} />
+              ))}
             </div>
-            {/* Search bar: only show on md and up */}
-            <div className="hidden md:flex flex-1 justify-end">
-              <input
-                type="text"
-                value={search}
-                onChange={e => setSearch(e.target.value)}
-                placeholder="Search products..."
-                className="w-full sm:w-64 px-4 py-2 rounded-lg border border-gray-300 dark:bg-gray-800 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500"
-              />
-            </div>
-            <div className="text-gray-600 dark:text-gray-400 sm:ml-4">
-              {filteredProducts.length} products found
-            </div>
-          </div>
-
-          {/* Mobile Horizontal Product Scroll */}
-          <MobileProductScroll 
-            products={filteredProducts.slice(0, 10)} // Show first 10 products in scroll
-            categoryName={categoryName}
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {Array.isArray(filteredProducts) && filteredProducts.length > 0 ? (
-              filteredProducts.map((product) => (
-              <ProductCard
-                  key={product._id}
-                product={product}
-              />
-              ))
-            ) : (
-              <div className="col-span-full text-center text-gray-500">No products available.</div>
-            )}
-          </div>
+          )}
         </div>
-      </section>
+      </div>
     </div>
   )
 }
 
-export default ProductsSection 
+export default ProductsSection
